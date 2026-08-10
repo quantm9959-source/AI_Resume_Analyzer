@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resume Analyzer Screenshots</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #172026;
+        background: #f6f7f9;
+        letter-spacing: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #f6f7f9;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .landing,
+      .auth-page {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .landing-panel {
+        width: min(1040px, 100%);
+        min-height: 560px;
+        display: grid;
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: 32px;
+        align-items: end;
+        padding: 48px;
+        border: 1px solid #d9dee5;
+        border-radius: 8px;
+        background: #ffffff;
+      }
+
+      .landing h1,
+      .auth-card h1,
+      .page-header h1 {
+        margin: 0;
+        font-size: 42px;
+        line-height: 1.05;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        max-width: 640px;
+        color: #5f6b76;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .eyebrow {
+        color: #0f766e;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .button {
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 6px;
+        border: 1px solid #cbd5df;
+        padding: 0 14px;
+        cursor: pointer;
+        text-decoration: none;
+        background: #ffffff;
+        color: #172026;
+        font-weight: 650;
+      }
+
+      .button.primary {
+        background: #0f766e;
+        border-color: #0f766e;
+        color: #ffffff;
+      }
+
+      .button.secondary {
+        background: #ffffff;
+      }
+
+      .button.full {
+        width: 100%;
+      }
+
+      .panel,
+      .metric {
+        border: 1px solid #d9dee5;
+        border-radius: 8px;
+        background: #ffffff;
+        padding: 20px;
+      }
+
+      .auth-card {
+        width: min(420px, 100%);
+        display: grid;
+        gap: 16px;
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+      }
+
+      .field span {
+        font-size: 14px;
+        font-weight: 650;
+      }
+
+      .field input,
+      input[type="file"] {
+        width: 100%;
+        border: 1px solid #cbd5df;
+        border-radius: 6px;
+        min-height: 42px;
+        padding: 8px 10px;
+      }
+
+      .center {
+        text-align: center;
+      }
+
+      .muted {
+        color: #66727f;
+      }
+
+      .success {
+        color: #05603a;
+        background: #ecfdf3;
+        border: 1px solid #abefc6;
+        border-radius: 6px;
+        padding: 10px;
+      }
+
+      .app-shell {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 260px 1fr;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        padding: 20px;
+        border-right: 1px solid #d9dee5;
+        background: #ffffff;
+      }
+
+      .brand,
+      .nav-item,
+      .user-pill {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand {
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .icon {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+      }
+
+      .sidebar nav {
+        display: grid;
+        gap: 6px;
+      }
+
+      .nav-item {
+        width: 100%;
+        border: 0;
+        border-radius: 6px;
+        padding: 10px 12px;
+        background: transparent;
+        color: #344054;
+        text-decoration: none;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .nav-item.active,
+      .nav-item:hover {
+        background: #edf7f6;
+        color: #0f766e;
+      }
+
+      .sidebar-footer {
+        margin-top: auto;
+        display: grid;
+        gap: 10px;
+      }
+
+      .user-pill {
+        min-width: 0;
+        color: #66727f;
+        font-size: 14px;
+      }
+
+      .content {
+        padding: 28px;
+      }
+
+      .page {
+        display: grid;
+        gap: 20px;
+      }
+
+      .page-header h1 {
+        font-size: 30px;
+      }
+
+      .page-header p {
+        margin: 8px 0 0;
+        color: #66727f;
+      }
+
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid.four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .metric p {
+        margin: 0 0 8px;
+        color: #66727f;
+      }
+
+      .metric strong {
+        font-size: 26px;
+      }
+
+      .metrics-strip {
+        display: grid;
+        gap: 12px;
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .panel h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        padding: 12px 10px;
+        text-align: left;
+        border-bottom: 1px solid #e4e7ec;
+        white-space: nowrap;
+      }
+
+      th {
+        color: #66727f;
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+
+      .upload-box {
+        display: grid;
+        gap: 14px;
+        max-width: 560px;
+      }
+
+      .package {
+        display: grid;
+        gap: 10px;
+      }
+
+      .price {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 800;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tag {
+        border: 1px solid #cbd5df;
+        border-radius: 999px;
+        padding: 6px 10px;
+        background: #f8fafc;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      const icons = {
+        file: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>',
+        dashboard: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+        upload: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>',
+        history: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/><path d="M12 7v5l4 2"/></svg>',
+        card: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
+        shield: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+        user: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>',
+        logout: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>'
+      };
+
+      const analysisRow = '<tr><td><a href="#">CV Mau Web Developer Intern.pdf</a></td><td>Web Development</td><td>Experienced</td><td>66</td><td>8/10/2026</td></tr>';
+
+      function metric(label, value) {
+        return `<section class="metric"><p>${label}</p><strong>${value}</strong></section>`;
+      }
+
+      function table() {
+        return `<div class="table-wrap"><table><thead><tr><th>File</th><th>Field</th><th>Level</th><th>Score</th><th>Date</th></tr></thead><tbody>${analysisRow}</tbody></table></div>`;
+      }
+
+      function shell(active, content, user = "huuquyet", admin = false) {
+        const items = [
+          ["dashboard", "Dashboard", "dashboard"],
+          ["upload", "Upload", "upload"],
+          ["history", "History", "history"],
+          ["credits", "Credits", "card"],
+          ["admin", "Admin", "shield"]
+        ];
+        const nav = items.map(([key, label, icon]) => `<a class="nav-item ${active === key ? "active" : ""}" href="#">${icons[icon]} ${label}</a>`).join("");
+        return `<div class="app-shell"><aside class="sidebar"><a class="brand" href="#">${icons.file} Resume Analyzer</a><nav>${nav}</nav><div class="sidebar-footer"><div class="user-pill">${icons.user}<span>${admin ? "Resume Analyzer Admin" : user}</span></div><button class="nav-item">${icons.logout} Sign out</button></div></aside><main class="content">${content}</main></div>`;
+      }
+
+      function page(title, description, body = "") {
+        return `<div class="page"><header class="page-header"><h1>${title}</h1><p>${description}</p></header>${body}</div>`;
+      }
+
+      const screens = {
+        landing: `<main class="landing"><section class="landing-panel"><div><p class="eyebrow">AI Resume Analyzer</p><h1>Resume analysis with credits, history, and admin controls.</h1><p class="lead">A clean product-grade rebuild of the legacy Python analyzer using React, Spring Boot, MySQL, and a Python AI service.</p><div class="actions"><a class="button primary" href="#">Create account</a><a class="button secondary" href="#">Sign in</a></div></div><div class="metrics-strip">${metric("Free credits", "2")}${metric("Stored files", "0")}${metric("Admin flow", "Full")}</div></section></main>`,
+        register: `<main class="auth-page"><form class="panel auth-card"><p class="eyebrow">Start with 2 free credits</p><h1>Create account</h1><label class="field"><span>Full name</span><input value="Huu Quyet" /></label><label class="field"><span>Email</span><input value="huuquyet120406@gmail.com" /></label><label class="field"><span>Password</span><input type="password" value="password123" /></label><button class="button primary full">Register</button><button class="button secondary full" type="button">Continue with Google</button><p class="muted center"><a href="#">Already have an account?</a></p></form></main>`,
+        "candidate-dashboard": shell("dashboard", page("Dashboard", "Upload, review, and manage resume analysis credits.", `<div class="grid three">${metric("Credits", "103")}${metric("Analyses", "1")}${metric("Role", "CANDIDATE")}</div><section class="panel"><div class="section-header"><h2>Recent analyses</h2><a class="button secondary" href="#">Analyze CV</a></div>${table()}</section>`)),
+        "upload-cv": shell("upload", page("Upload CV", "PDF only, up to 5MB. The source file is not stored after analysis.", `<form class="panel upload-box"><input aria-label="Resume PDF" name="file" type="file" accept="application/pdf" /><button class="button primary">Analyze resume</button></form>`), "Resume Analyzer Admin", true),
+        "analysis-history": shell("history", page("Analysis History", "Previous results saved as metadata and structured analysis only.", `<section class="panel">${table()}</section>`)),
+        credits: shell("credits", page("Credits", "Mock purchases complete instantly in this portfolio build.", `<div class="grid three"><section class="panel package"><h2>Starter Pack</h2><p class="price">5 credits</p><p class="muted">$49.00</p><button class="button primary full">Buy credits</button></section><section class="panel package"><h2>Career Pack</h2><p class="price">15 credits</p><p class="muted">$99.00</p><button class="button primary full">Buy credits</button></section><section class="panel package"><h2>Pro Pack</h2><p class="price">40 credits</p><p class="muted">$199.00</p><button class="button primary full">Buy credits</button></section></div>`)),
+        "admin-dashboard": shell("admin", page("Admin", "Users, analysis history, purchases, credits, charts, and CSV export.", `<div class="grid four">${metric("Users", "2")}${metric("Analyses", "1")}${metric("Purchases", "7")}${metric("Credits", "103")}</div><section class="panel"><div class="section-header"><h2>Users</h2><button class="button secondary">Export CSV</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Credits</th><th>Action</th></tr></thead><tbody><tr><td>Resume Analyzer Admin</td><td>admin@resume-analyzer.local</td><td>ADMIN</td><td>0</td><td><button class="button secondary">Adjust</button></td></tr><tr><td>huuquyet</td><td>huuquyet120406@gmail.com</td><td>CANDIDATE</td><td>103</td><td><button class="button secondary">Adjust</button></td></tr></tbody></table></div></section><section class="panel"><h2>Recent analyses</h2>${table()}</section>`), "Resume Analyzer Admin", true),
+        "analysis-result": shell("history", page("CV Mau Web Developer Intern.pdf", "Web Development - Score 66", `<div class="grid three">${metric("Candidate", "Huu Quyet")}${metric("Level", "Experienced")}${metric("Pages", "1")}</div><section class="panel"><h2>Skills</h2><div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">MySQL</span></div></section><section class="panel"><h2>Recommended skills</h2><div class="tags"><span class="tag">TypeScript</span><span class="tag">Spring Boot</span><span class="tag">Docker</span><span class="tag">Testing</span></div></section><section class="panel"><h2>Courses</h2><p><a href="#">Modern React with TypeScript</a></p><p><a href="#">Spring Boot REST APIs</a></p></section>`))
+      };
+
+      const key = (location.hash || "#landing").slice(1);
+      document.getElementById("root").innerHTML = screens[key] || screens.landing;
+    </script>
+  </body>
+</html>
